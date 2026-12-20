@@ -1,0 +1,30 @@
+
+PostgreSQL stand-alone backend 16.2
+backend> 	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "WindowAgg  (cost=189095.02..282227.62 rows=1552210 width=152) (actual time=1212.169..4699.033 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=3 read=13960"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Sort  (cost=189095.02..192975.54 rows=1552210 width=16) (actual time=1212.129..1272.984 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Key: patient_id, icu_los_hour"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Sort Method: quicksort  Memory: 114410kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=3 read=13960"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Seq Scan on hourly_vitals  (cost=0.00..29482.10 rows=1552210 width=16) (actual time=0.014..144.485 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared read=13960"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=65 read=14"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.308 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 4759.940 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> 2026-12-20 12:56:46.195 IST [19] LOG:  checkpoint starting: shutdown immediate
+2026-12-20 12:56:46.204 IST [19] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.012 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/30505CF8, redo lsn=0/30505CF8

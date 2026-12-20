@@ -1,0 +1,21 @@
+patient_id,icu_los_hour,hr,sbp,shock_index,shock_index_6h_avg,shock_index_6h_max,sbp_readings_6h,shock_index_band
+1,1,,,,,,0,Within range
+1,2,97,98,0.990,0.990,0.990,1,Shock index 0.9-1.0 (6 h)
+1,3,89,122,0.730,0.860,0.990,2,Within range
+1,4,90,,,0.860,0.990,2,Within range
+1,5,103,122,0.844,0.855,0.990,3,Within range
+1,6,110,,,0.855,0.990,3,Within range
+1,7,108,123,0.878,0.860,0.990,4,Within range
+1,8,106,93,1.140,0.898,1.140,4,Within range
+1,9,104,133,0.782,0.911,1.140,4,Shock index 0.9-1.0 (6 h)
+1,10,102,134,0.761,0.881,1.140,5,Within range
+1,11,104,138,0.754,0.863,1.140,5,Within range
+1,12,,,,0.863,1.140,5,Within range
+1,13,102,129,0.791,0.845,1.140,5,Within range
+1,14,108,122,0.885,0.795,0.885,5,Within range
+1,15,106,,,0.798,0.885,4,Within range
+1,16,109,132,0.826,0.814,0.885,4,Within range
+1,17,103,,,0.834,0.885,3,Within range
+1,18,104,132,0.788,0.822,0.885,4,Within range
+1,19,,,,0.833,0.885,3,Within range
+1,20,109,147,0.741,0.785,0.826,3,Within range

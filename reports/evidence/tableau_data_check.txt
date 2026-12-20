@@ -1,0 +1,9 @@
+['Ward risk percent', 'Bedside risk percent']
+24 5 31101 560
+12 10 39386 131
+12 5 39386 1120
+24 10 31101 47
+        patient_id  ICULOS      risk
+278500      106855      12  0.141828
+278512      106855      24  0.162170
+Packaged data checks passed. Desktop rendering is a separate check.

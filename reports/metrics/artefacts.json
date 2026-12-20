@@ -1,0 +1,22 @@
+{
+  "FiO2_percent_fixed": 30,
+  "HR": 0,
+  "O2Sat": 272,
+  "Temp": 6,
+  "SBP": 114,
+  "MAP": 201,
+  "DBP": 103,
+  "Resp": 1837,
+  "EtCO2": 0,
+  "FiO2": 395,
+  "pH": 0,
+  "PaCO2": 0,
+  "SaO2": 11,
+  "Lactate": 1,
+  "Creatinine": 7,
+  "Platelets": 1,
+  "WBC": 9,
+  "Bilirubin_total": 0,
+  "Glucose": 0,
+  "BP_inconsistent": 7940
+}

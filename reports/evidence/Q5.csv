@@ -1,0 +1,5 @@
+period,patient_hours,lactate_measured_pct,wbc_measured_pct,creatinine_measured_pct,platelets_measured_pct,bilirubin_measured_pct,ph_measured_pct,fio2_measured_pct
+Never septic,1379800,2.33,6.28,6.00,5.86,1.43,6.40,7.26
+Septic: 12 h before onset,34547,6.03,7.54,6.94,6.78,2.39,11.60,16.73
+Septic: after onset,7448,7.67,9.91,9.08,8.59,3.29,15.66,19.29
+Septic: earlier stay,130415,5.08,7.19,6.68,6.37,1.82,10.76,16.57

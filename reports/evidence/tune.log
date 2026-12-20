@@ -1,0 +1,17 @@
+0 32269 8067 overlap=0
+1 32268 8068 overlap=0
+2 32269 8067 overlap=0
+3 32269 8067 overlap=0
+4 32269 8067 overlap=0
+0 10000 5000 overlap=0
+1 10000 5000 overlap=0
+2 10000 5000 overlap=0
+[I 2026-12-20 12:56:25,318] A new study created in memory with name: no-name-9199f11c-64f8-4a4e-8f05-846525b3f1ce
+[I 2026-12-20 12:56:30,365] Trial 0 finished with value: 0.11127732727016613 and parameters: {'num_leaves': 7, 'learning_rate': 0.09, 'scale_pos_weight': 5}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:56:35,467] Trial 1 finished with value: 0.10569812614444357 and parameters: {'num_leaves': 7, 'learning_rate': 0.15, 'scale_pos_weight': 5}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:56:40,364] Trial 2 finished with value: 0.10680327365300678 and parameters: {'num_leaves': 7, 'learning_rate': 0.09, 'scale_pos_weight': 1}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:56:45,793] Trial 3 finished with value: 0.09681578181821458 and parameters: {'num_leaves': 12, 'learning_rate': 0.15, 'scale_pos_weight': 5}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:56:51,231] Trial 4 finished with value: 0.10776272447469011 and parameters: {'num_leaves': 12, 'learning_rate': 0.09, 'scale_pos_weight': 1}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:56:55,690] Trial 5 finished with value: 0.10679861655216112 and parameters: {'num_leaves': 7, 'learning_rate': 0.15, 'scale_pos_weight': 1}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:57:01,458] Trial 6 finished with value: 0.10570048841830702 and parameters: {'num_leaves': 12, 'learning_rate': 0.09, 'scale_pos_weight': 5}. Best is trial 0 with value: 0.11127732727016613.
+[I 2026-12-20 12:57:06,265] Trial 7 finished with value: 0.10351028677348219 and parameters: {'num_leaves': 12, 'learning_rate': 0.15, 'scale_pos_weight': 1}. Best is trial 0 with value: 0.11127732727016613.

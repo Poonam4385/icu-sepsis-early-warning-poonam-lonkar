@@ -1,0 +1,5 @@
+icu_unit,patients,alert_episodes_per_patient_day,pct_episodes_in_never_septic,pct_septic_warned_by_onset,median_lead_time_h
+All units,40336,0.227,65.3,61.9,31
+MICU,12267,0.245,68.4,58.8,23
+SICU,12452,0.179,66.6,60.6,35
+Unknown,15617,0.250,62.3,64.9,38

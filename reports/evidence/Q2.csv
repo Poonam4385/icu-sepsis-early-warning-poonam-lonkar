@@ -1,0 +1,21 @@
+patient_id,icu_los_hour,lactate,prev_lactate,hours_between_draws,lactate_velocity_per_h,pct_change,lactate_trend
+10,5,1.1,,,,,Normal
+100,5,1.9,,,,,Normal
+100005,31,2.84,,,,,"Elevated, not rising"
+100005,42,2.71,2.84,11,-0.012,-4.6,"Elevated, not rising"
+100008,5,1.95,,,,,Normal
+100008,7,1.83,1.95,2,-0.060,-6.2,Normal
+100008,8,2,1.83,1,0.170,9.3,Elevated and rising
+100008,11,1.59,2,3,-0.137,-20.5,Clearing (>= 10% fall)
+100008,14,1.31,1.59,3,-0.093,-17.6,Normal
+10001,4,1.4,,,,,Normal
+10001,5,1.4,1.4,1,0.000,0.0,Normal
+10001,8,1.7,1.4,3,0.100,21.4,Normal
+10001,9,1.7,1.7,1,0.000,0.0,Normal
+10001,18,1,1.7,9,-0.078,-41.2,Normal
+10001,19,1,1,1,0.000,0.0,Normal
+10001,20,1,1,1,0.000,0.0,Normal
+100013,9,3.18,,,,,"Elevated, not rising"
+100013,34,2.89,3.18,25,-0.012,-9.1,"Elevated, not rising"
+100013,37,3.06,2.89,3,0.057,5.9,Elevated and rising
+100013,39,2.5,3.06,2,-0.280,-18.3,Clearing (>= 10% fall)

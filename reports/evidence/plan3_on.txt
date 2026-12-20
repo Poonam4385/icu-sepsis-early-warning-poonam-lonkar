@@ -1,0 +1,136 @@
+
+PostgreSQL stand-alone backend 16.2
+backend> 	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Subquery Scan on locf  (cost=75.32..845708.80 rows=1552210 width=52) (actual time=2.122..10268.331 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=2938 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  WindowAgg  (cost=75.32..709890.43 rows=1552210 width=110) (actual time=2.113..9708.911 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=2938 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Incremental Sort  (cost=75.32..682726.75 rows=1552210 width=130) (actual time=2.098..8990.701 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Sort Key: islands.patient_id, islands.cr_grp"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Presorted Key: islands.patient_id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Full-sort Groups: 29338  Sort Method: quicksort  Average Memory: 31kB  Peak Memory: 31kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Pre-sorted Groups: 8845  Sort Method: quicksort  Average Memory: 45kB  Peak Memory: 48kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=2938 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  WindowAgg  (cost=56.57..620264.15 rows=1552210 width=130) (actual time=1.643..8451.426 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    ->  Incremental Sort  (cost=56.57..593100.47 rows=1552210 width=126) (actual time=1.631..7753.167 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Sort Key: islands.patient_id, islands.plt_grp"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Presorted Key: islands.patient_id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Full-sort Groups: 29338  Sort Method: quicksort  Average Memory: 31kB  Peak Memory: 31kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Pre-sorted Groups: 8845  Sort Method: quicksort  Average Memory: 44kB  Peak Memory: 47kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          ->  WindowAgg  (cost=40.35..530637.86 rows=1552210 width=126) (actual time=0.879..7233.367 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                ->  Incremental Sort  (cost=40.35..503474.19 rows=1552210 width=122) (actual time=0.867..6541.181 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                      Sort Key: islands.patient_id, islands.bili_grp"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                      Presorted Key: islands.patient_id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                      Full-sort Groups: 29338  Sort Method: quicksort  Average Memory: 31kB  Peak Memory: 31kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                      Pre-sorted Groups: 8845  Sort Method: quicksort  Average Memory: 43kB  Peak Memory: 45kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                      Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                      ->  WindowAgg  (cost=26.67..441011.58 rows=1552210 width=122) (actual time=0.821..6022.164 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                            Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                            ->  Incremental Sort  (cost=26.67..413847.91 rows=1552210 width=118) (actual time=0.710..5331.965 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                  Sort Key: islands.patient_id, islands.lac_grp"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                  Presorted Key: islands.patient_id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                  Full-sort Groups: 29338  Sort Method: quicksort  Average Memory: 31kB  Peak Memory: 31kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                  Pre-sorted Groups: 8845  Sort Method: quicksort  Average Memory: 42kB  Peak Memory: 44kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                  Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                  ->  WindowAgg  (cost=15.53..351385.30 rows=1552210 width=118) (actual time=0.388..4805.540 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                        Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                        ->  Incremental Sort  (cost=15.53..324221.63 rows=1552210 width=114) (actual time=0.378..4103.016 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                              Sort Key: islands.patient_id, islands.wbc_grp"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                              Presorted Key: islands.patient_id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                              Full-sort Groups: 29338  Sort Method: quicksort  Average Memory: 31kB  Peak Memory: 31kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                              Pre-sorted Groups: 8845  Sort Method: quicksort  Average Memory: 40kB  Peak Memory: 43kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                              Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                              ->  WindowAgg  (cost=6.92..261759.02 rows=1552210 width=114) (actual time=0.168..3575.993 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                    Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                    ->  Incremental Sort  (cost=6.92..234595.35 rows=1552210 width=110) (actual time=0.162..2871.267 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                          Sort Key: islands.patient_id, islands.fio2_grp"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                          Presorted Key: islands.patient_id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                          Full-sort Groups: 29338  Sort Method: quicksort  Average Memory: 31kB  Peak Memory: 31kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                          Pre-sorted Groups: 8845  Sort Method: quicksort  Average Memory: 40kB  Peak Memory: 42kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                          Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                          ->  Subquery Scan on islands  (cost=0.85..172132.74 rows=1552210 width=110) (actual time=0.036..2325.375 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                ->  WindowAgg  (cost=0.85..156610.64 rows=1552210 width=110) (actual time=0.035..2120.803 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                      Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                      ->  Merge Left Join  (cost=0.85..110044.34 rows=1552210 width=62) (actual time=0.023..928.914 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                            Merge Cond: ((v.patient_id = l.patient_id) AND (v.icu_los_hour = l.icu_los_hour))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                            Buffers: shared hit=2935 read=23987"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                            ->  Index Scan using hourly_vitals_pkey on hourly_vitals v  (cost=0.43..75975.77 rows=1552210 width=34) (actual time=0.009..399.819 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                                  Buffers: shared hit=2246 read=19039"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                            ->  Index Scan using hourly_labs_pkey on hourly_labs l  (cost=0.42..20315.02 rows=432602 width=36) (actual time=0.009..105.469 rows=432602 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                                                                                  Buffers: shared hit=689 read=4948"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=183 read=39"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 1.872 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 10318.769 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> 2026-12-20 12:57:14.304 IST [22] LOG:  checkpoint starting: shutdown immediate
+2026-12-20 12:57:14.309 IST [22] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/30505E60, redo lsn=0/30505E60

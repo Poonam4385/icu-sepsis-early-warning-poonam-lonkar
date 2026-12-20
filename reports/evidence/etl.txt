@@ -1,0 +1,52 @@
+2026-12-20 12:55:19,983 | INFO     | sepsis_ews.io.loader | Chunk bytes 88000132 -> 46750132
+2026-12-20 12:55:19,984 | INFO     | sepsis_ews.io.loader | Chunk 1 loaded (250,000 rows)
+2026-12-20 12:55:20,260 | INFO     | sepsis_ews.io.loader | Chunk bytes 88000132 -> 46750132
+2026-12-20 12:55:20,260 | INFO     | sepsis_ews.io.loader | Chunk 2 loaded (250,000 rows)
+2026-12-20 12:55:20,532 | INFO     | sepsis_ews.io.loader | Chunk bytes 88000132 -> 46750132
+2026-12-20 12:55:20,532 | INFO     | sepsis_ews.io.loader | Chunk 3 loaded (250,000 rows)
+2026-12-20 12:55:20,800 | INFO     | sepsis_ews.io.loader | Chunk bytes 88000132 -> 46750132
+2026-12-20 12:55:20,800 | INFO     | sepsis_ews.io.loader | Chunk 4 loaded (250,000 rows)
+2026-12-20 12:55:21,056 | INFO     | sepsis_ews.io.loader | Chunk bytes 88000132 -> 46750132
+2026-12-20 12:55:21,056 | INFO     | sepsis_ews.io.loader | Chunk 5 loaded (250,000 rows)
+2026-12-20 12:55:21,337 | INFO     | sepsis_ews.io.loader | Chunk bytes 88000132 -> 46750132
+2026-12-20 12:55:21,337 | INFO     | sepsis_ews.io.loader | Chunk 6 loaded (250,000 rows)
+2026-12-20 12:55:21,391 | INFO     | sepsis_ews.io.loader | Chunk bytes 18378052 -> 9763402
+2026-12-20 12:55:21,391 | INFO     | sepsis_ews.io.loader | Chunk 7 loaded (52,210 rows)
+2026-12-20 12:55:22,758 | INFO     | sepsis_ews.io.loader | Loaded 1,552,210 rows | 40,336 patients | positive-hour rate 0.0180 | 337 MB
+ICULOS
+1.0    1511874
+Name: count, dtype: int64 ICULOS
+1      31543
+2       4129
+3       1897
+4       1149
+5        653
+6        423
+7        233
+8        123
+9         67
+10        32
+11        19
+12        14
+14         9
+13         5
+15         5
+16         4
+17         4
+23         4
+30         4
+18         3
+26         3
+19         2
+25         2
+27         2
+269        1
+282        1
+304        1
+24         1
+20         1
+28         1
+21         1
+Name: count, dtype: int64
+1 CSV 1552210 40336 2932 27916 336
+2026-12-20 12:55:23,236 | INFO     | sepsis_ews.cleaning.validator | Artefacts set to NaN: {'FiO2_percent_fixed': 30, 'O2Sat': 272, 'Temp': 6, 'SBP': 114, 'MAP': 201, 'DBP': 103, 'Resp': 1837, 'FiO2': 395, 'SaO2': 11, 'Lactate': 1, 'Creatinine': 7, 'Platelets': 1, 'WBC': 9, 'BP_inconsistent': 7940}

@@ -1,0 +1,10 @@
+.env
+.venv/
+data/*
+models/*
+logs/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+reports/evidence/board.csv

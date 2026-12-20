@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><title>ICU | Retrospective triage</title>
+<style>body{background:#edf3f6;color:#13354c;font:15px Arial;margin:22px auto;max-width:1230px}header{background:#12364e;color:white;padding:20px;font-size:22px}small{font-size:13px}section,article,footer{background:white;padding:16px;margin:10px 0}b{color:#00746d}input,select,button{margin:6px;accent-color:teal;padding:6px}table{font-size:14px;border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #dae4ea}tr:hover{background:#e3f3ef;cursor:pointer}.hot{color:#ac282e;font-weight:700}strong{font-size:24px;display:block}#cards{display:flex;justify-content:space-around}footer{font-size:13px}svg{width:100%}button{cursor:pointer}#detail{border-top:4px solid teal}</style>
+<header>ICU triage monitor &nbsp; / &nbsp; <small>PhysioNet 2019 · out-of-fold replay · education only</small></header>
+<section>Threshold <input type=range min=5 max=95 step=5 value=5 id=thr><b id=tv></b> &nbsp; Census hour <input id=hour type=range min=1 max=72 value=24><b id=hv></b>
+<select id=unit><option>All units<option>MICU<option>SICU<option>Unknown</select><select id=age><option>All ages<option>18-44<option>45-64<option>65-79<option>80+</select><select id=sex><option>All sexes<option>Female<option>Male</select></section>
+<section id=cards>Loading de-identified stays…</section><section id=flags></section>
+<article id=detail hidden></article>
+<section><b>Ward list</b> · Select a row for bedside history. <button id=prev>Previous</button><button id=next>Next</button> <span id=page></span><table id=rows></table></section>
+<section id=trade></section>
+<footer>This system is a research and education prototype built on de-identified public ICU data. It is not a medical device, has not been clinically validated or approved, and must not be used to make or delay decisions about real patients.</footer>
+<script>
+const K=METRICS, $=s=>document.getElementById(s), fmt=(v,n=1)=>v===''||v==null?'—':(+v).toFixed(n)
+let lines,at=Array.from({length:73},()=>[]),sel=[],start=0,h,t
+async function init(){
+ const stream=new Blob([Uint8Array.from(atob('PAYLOAD'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+ lines=(await new Response(stream).text()).trim().split('\n')
+ for(let i=1;i<lines.length;i++){let l=lines[i],p=l.indexOf(',')+1;at[+l.slice(p,l.indexOf(',',p))].push(i)}
+ for(let id of ['thr','hour','sex','unit','age'])$(id).oninput=render
+ $('prev').onclick=()=>{start=Math.max(0,start-20);list()}
+ $('next').onclick=()=>{if(start+20<sel.length)start+=20;list()}
+ render()
+}
+function render(){
+ h=+$('hour').value;t=+$('thr').value;start=0;$('tv').innerText=t+'%';$('hv').innerText=h;$('detail').hidden=true
+ sel=at[h].map(i=>[...lines[i].split(','),i]).filter(a=>(!$('unit').selectedIndex||a[2]===$('unit').value)&&(!$('age').selectedIndex||$('age').selectedIndex===(a[3]<45?1:a[3]<65?2:a[3]<80?3:4))&&(!$('sex').selectedIndex||$('sex').selectedIndex==1+Number(a[4]))).sort((a,b)=>b[16]-a[16])
+ let k=K[t/5-1]
+ $('cards').innerHTML=[['Census',sel.length],['Above threshold',sel.filter(a=>100*a[16]>=t).length],['Warned by onset',fmt(k.warned*100)+'%'],['Median lead · all stays',k.lead==null?'—':k.lead+' h'],['Episodes/day · all stays',fmt(k.episodes,3)],['Never septic · episodes',k.episodes?fmt(k.false_share*100)+'%':'—']].map(([l,v])=>'<div>'+l+'<strong>'+v+'</strong></div>').join('')
+ $('flags').innerHTML='<b>Flags at hour '+h+'</b> &nbsp; '+['Cardiovascular','Respiratory','Renal','Coagulation','Hepatic','Hypoperfusion'].map((s,j)=>s+' <b>'+sel.filter(a=>a[15]&(1<<j)).length+'</b> <meter max="'+Math.max(1,sel.length)+'" value="'+sel.filter(a=>a[15]&(1<<j)).length+'"></meter>').join(' &nbsp; ')
+ $('trade').innerHTML='<b>All stays · threshold / sensitivity / episodes per patient-day</b><br>'+K.map(v=>'<button onclick="$(\'thr\').value='+v.threshold_pct+';render()" '+(v.threshold_pct==t?'disabled':'')+'>'+v.threshold_pct+'% / '+fmt(v.sens*100)+'% / '+fmt(v.episodes,3)+'</button>').join('')
+ $('trade').innerHTML+='<p>Hourly sensitivity (teal) and episodes per patient-day (blue) from 5% to 95%. Both axes use 0 to 0.5.</p>'+plot(K.map(v=>v.sens),.5,null,K.map(v=>v.episodes),t/5-1)
+ list()
+}
+function plot(a,m,limit,b,mark,points=false){
+ let x=i=>20+i*860/Math.max(a.length-1,1),y=v=>77-70*v/m
+ let line=(values,col)=>values.map((v,i)=>v===''?'':(points||!i||values[i-1]===''?'':'<line x1="'+x(i-1)+'" y1="'+y(values[i-1])+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="'+col+'" stroke-width="2"/>')+'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+col+'"><title>'+v+'</title></circle>').join('')
+ return '<svg viewBox="0 0 900 86" style="background:#f3f8fa">'+(limit==null?'':'<path d="M20 '+y(limit)+' H880" stroke="#ac282e" stroke-dasharray="5 4"/>')+(mark==null?'':'<path d="M'+x(mark)+' 0 V83" stroke="#13354c"/>')+line(a,'teal')+(b?line(b,'#3954ad'):'')+'</svg>'
+}
+function list(){
+ $('page').innerText=sel.length?(start+1)+'–'+Math.min(start+20,sel.length)+' of '+sel.length:'Empty census'
+ $('rows').innerHTML='<tr><th>Stay<th>Unit<th>Age<th>Risk<th>6 h Δ (pp)<th>Shock index<th>Last lactate (mmol/L)<th>Top 3 SHAP drivers</tr>'+sel.slice(start,start+20).map((a,j)=>'<tr onclick="show('+ (start+j)+')"><td>'+a[0]+'<td>'+a[2]+'<td>'+fmt(a[3],0)+'<td class="'+(100*a[16]>=t?'hot':'')+'">'+fmt(100*a[16])+'%'+(100*a[16]>=t?' ALERT':'')+'<td>'+(a[17]?fmt(100*a[17]):'—')+'<td>'+fmt(a[12],2)+'<td>'+fmt(a[14],2)+'<td>'+[a[19],a[21],a[23]].join(' · ')+'</tr>').join('')
+}
+function show(j){
+ let a=sel[j],i=a.at(-1),z=[]
+ while(i>0&&z.length<48&&lines[i].split(',')[0]===a[0])z.unshift(lines[i--].split(','))
+ let n=+a[18],b=$('detail');b.hidden=false
+ b.innerHTML='<button style="float:right" onclick="this.parentElement.hidden=true">Close</button><h2>Stay '+a[0]+' · '+a[2]+' · ICU hour '+h+' · '+fmt(a[16]*100,2)+'% '+(100*a[16]>=t?'ALERT':'')+'</h2>NEWS2 proxy '+Math.floor(n/100)+' &nbsp; qSOFA proxy '+n%10+' &nbsp; SIRS '+Math.floor(n/10)%10+' &nbsp; S/F '+fmt(a[13])+'<p>SHAP contributions in raw model log odds &nbsp; '+[19,21,23].map(k=>a[k]+' <b>'+fmt(a[k+1],3)+'</b>').join(' &nbsp; ')+'</p><div style="max-height:330px;overflow:auto"><table><tr><th>Hour<th>Risk<th>HR (bpm)<th>MAP (mmHg)<th>Resp (/min)<th>SpO₂ (%)<th>Lactate (mmol/L)<th>Creatinine (mg/dL)<th>Platelets (k/µL)</tr>'+z.reverse().map(r=>'<tr><td>'+r[1]+'<td class="'+(100*r[16]>=t?'hot':'')+'">'+fmt(100*r[16])+'% <meter min=0 max=1 value="'+r[16]+'"></meter>'+r.slice(5,12).map(v=>'<td>'+fmt(v,2)).join('')+'</tr>').join('')+'</table></div>'
+ let hist=z.slice().reverse()
+ b.innerHTML+='<h3>ICU hours '+hist[0][1]+' to '+h+' · laboratory points at draw times</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+['Risk (%)','HR (bpm)','MAP (mmHg)','Resp (/min)','SpO₂ (%)','Lactate (mmol/L)','Creatinine (mg/dL)','Platelets (k/µL)'].map((l,j)=>{
+ let a=hist.map(r=>j?r[j+4]:100*r[16]),m=Math.max(1,Math.ceil(Math.max(...a)),j?0:t)
+ return '<div>'+l+' · 0 to '+m+plot(a,m,j?null:t,null,null,j>=5)+'</div>'}).join('')+'</div>'
+ b.scrollIntoView()
+}
+init()
+</script>

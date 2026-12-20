@@ -1,0 +1,22 @@
+
+PostgreSQL stand-alone backend 16.2
+backend> 	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "WindowAgg  (cost=0.43..165227.84 rows=1552210 width=152) (actual time=0.077..4508.978 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=2242 read=19043"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Index Scan using hourly_vitals_pkey on hourly_vitals  (cost=0.43..75975.77 rows=1552210 width=16) (actual time=0.058..660.632 rows=1552210 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=2242 read=19043"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=65 read=14"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.331 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 4564.229 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> 2026-12-20 12:56:50.791 IST [20] LOG:  checkpoint starting: shutdown immediate
+2026-12-20 12:56:50.796 IST [20] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.008 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/30505D70, redo lsn=0/30505D70

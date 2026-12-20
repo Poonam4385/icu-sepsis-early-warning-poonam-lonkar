@@ -1,0 +1,14 @@
+
+PostgreSQL stand-alone backend 16.2
+backend> 	 1: patients	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 2: patient_hours	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: septic_patients	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 4: positive_hours	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: patients = "40336"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 2: patient_hours = "1552210"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 3: septic_patients = "2932"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	 4: positive_hours = "27916"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+backend> 2026-12-20 12:56:39.397 IST [14] LOG:  checkpoint starting: shutdown immediate
+2026-12-20 12:56:39.560 IST [14] LOG:  checkpoint complete: wrote 10558 buffers (64.4%); 0 WAL file(s) added, 0 removed, 23 recycled; write=0.040 s, sync=0.095 s, total=0.165 s; sync files=43, longest=0.037 s, average=0.003 s; distance=380058 kB, estimate=380058 kB; lsn=0/305049B8, redo lsn=0/305049B8

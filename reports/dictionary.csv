@@ -1,0 +1,38 @@
+Variable,Description,Unit
+HR,Heart rate,beats/min
+O2Sat,Pulse oximetry (SpO2),%
+Temp,Temperature,deg C
+SBP / MAP / DBP,Systolic / mean arterial / diastolic blood pressure,mm Hg
+Resp,Respiration rate,breaths/min
+EtCO2,End-tidal carbon dioxide,mm Hg
+BaseExcess,Excess bicarbonate,mmol/L
+HCO3,Bicarbonate,mmol/L
+FiO2,Fraction of inspired oxygen,fraction (0.21-1.0)
+pH,Arterial pH,-
+PaCO2,Arterial partial pressure of CO2,mm Hg
+SaO2,Arterial oxygen saturation,%
+AST,Aspartate transaminase,IU/L
+BUN,Blood urea nitrogen,mg/dL
+Alkalinephos,Alkaline phosphatase,IU/L
+Calcium,Calcium,mg/dL
+Chloride,Chloride,mmol/L
+Creatinine,Creatinine,mg/dL
+Bilirubin_direct / Bilirubin_total,Direct / total bilirubin,mg/dL
+Glucose,Serum glucose,mg/dL
+Lactate,Lactic acid,Verify on PhysioNet table (thresholds in this PRD assume the mmol/L scale)
+Magnesium,Magnesium,see PhysioNet table
+Phosphate,Phosphate,mg/dL
+Potassium,Potassium,mmol/L
+TroponinI,Troponin I,ng/mL
+Hct,Haematocrit,%
+Hgb,Haemoglobin,g/dL
+PTT,Partial thromboplastin time,seconds
+WBC,White blood cell count,thousands per microlitre
+Fibrinogen,Fibrinogen,mg/dL
+Platelets,Platelet count,thousands per microlitre
+Age,Age (patients above the documented cap are recorded at the cap),years
+Gender,Female (0) or Male (1),-
+Unit1 / Unit2,Administrative identifier for MICU / SICU,0/1
+HospAdmTime,Hours between hospital and ICU admission,hours
+ICULOS,ICU length of stay at this row,hours
+SepsisLabel,"1 from 6 h before clinical onset for septic patients, else 0",0/1

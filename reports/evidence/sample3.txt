@@ -1,0 +1,4 @@
+
+PostgreSQL stand-alone backend 16.2
+backend> backend> 2026-12-20 12:56:39.593 IST [15] LOG:  checkpoint starting: shutdown immediate
+2026-12-20 12:56:39.603 IST [15] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.012 s; sync files=7, longest=0.003 s, average=0.001 s; distance=4 kB, estimate=4 kB; lsn=0/30505B18, redo lsn=0/30505B18
