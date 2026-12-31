@@ -32,6 +32,21 @@ Source and PostgreSQL agreed on 40,336 stays, 1,552,210 hours, 2,932 septic stay
 
 The 5% setting produced 0.210 episodes per patient-day on fold zero. 354 of 586 septic patients had a warning by onset. Median lead was 35 hours (IQR 9-84.75). Only 199 had a positive score at the exact six-hour horizon. Early alerts may be unrelated. The official scorer handles zero scores differently on the proxy. Raw PSV outputs are in reports/metrics. See report pages 6-7.
 
+## Results and evidence
+Source and PostgreSQL agreed on 40,336 stays, 1,552,210 hours, 2,932 septic stays and 27,916 positive hours. See reports/evidence for the load, test log, sample SQL results, plans, parameter history, interaction checks and cross-tool reconciliation. Query 1 gives (97/98 + 89/122)/2 = 0.860 rounded for stay 1 at hour 3. Query 2 gives (3.06 - 2.89)/3 = 0.057 per hour for 100013 at hour 37.
+
+Locked fold	AUROC, 95% CI	Average precision, 95% CI	Official utility, 95% CI
+LightGBM
+	.840 (.828-.853)	.103 (.092-.118)	.322 (.290-.352)
+Logistic
+	.766 (.749-.784)	.081 (.072-.092)	.294 (.261-.325)
+NEWS2 proxy
+	.677 (.661-.693)	.035 (.032-.040)	.088 (.065-.109)
+
+Results and evidenceExport to Sheets
+Key takeaway: While LightGBM achieves a strong held-out AUROC (.840), severe class imbalance keeps average precision low (.103) and produces substantial false-positive alert burden (63.9% of alert episodes occur in non-septic patients). Relying on AUROC alone masks operational alert fatigue and early-warning timing errors, underscoring the need for calibration and threshold-level evaluation.
+The 5% setting produced 0.210 episodes per patient-day on fold zero. 354 of 586 septic patients had a warning by onset. Median lead was 35 hours (IQR 9-84.75). Only 199 had a positive score at the exact six-hour horizon. Early alerts may be unrelated. The official scorer handles zero scores differently on the proxy. Raw PSV outputs are in reports/metrics. See report pages 6-7.
+
 ## Reproduction
 
 Use Python 3.12 and a fresh, **dedicated** PostgreSQL 16 cluster on Linux. Run as its unprivileged owner. The standalone loader requires an offline cluster and local file access. Never target an existing database. Use a new folder on each complete run. FFmpeg, Node 22 and PostgreSQL binaries are required for media, interaction checks and SQL respectively. Allow 12 GB free disk and about 10 GB RAM. Run from repository root.
@@ -90,6 +105,3 @@ py -3.12 -m venv .venv
 
 [Chromium test evidence](reports/evidence/browser/) includes four live browser views and a bedside drill-down. All four census combinations matched SQL. The MICU filter was also checked. Desktop Tableau rendering remains unverified. The file check and package tests do not run the full training and PostgreSQL pipeline.
 
-## Submission packaging
-
-Run `python finish_submission.py` from the extracted project after uploading the narrated video and creating the GitHub repository. Paste the video URL first and repository URL second. This adds links to this README and writes a verified ZIP one directory above the project using submission_files.txt. The narrated recording is linked externally. Push the updated README to the repository. No credentials are requested. The script does not publish or submit files.
